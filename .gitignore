@@ -6,3 +6,5 @@ local.properties
 *.iml
 desktop/node_modules/
 desktop/dist/
+*.jks
+*.keystore

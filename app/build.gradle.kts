@@ -18,10 +18,10 @@ android {
 
     signingConfigs {
         create("smartcopy") {
-            storeFile = file("smartcopy.keystore")
-            storePassword = "smartcopy"
-            keyAlias = "smartcopy"
-            keyPassword = "smartcopy"
+            storeFile = file(System.getenv("SIGNING_KEYSTORE") ?: "cle-absente.jks")
+            storePassword = System.getenv("SIGNING_PASSWORD")
+            keyAlias = "cle"
+            keyPassword = System.getenv("SIGNING_PASSWORD")
         }
     }
 

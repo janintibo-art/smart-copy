@@ -15,6 +15,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Clé jetable (créée à chaque compilation, jamais dans le dépôt)
+        run: |
+          MDP=$(openssl rand -hex 20)
+          echo "::add-mask::$MDP"
+          keytool -genkeypair -keystore "$RUNNER_TEMP/release.jks" -storetype PKCS12 -alias cle -keyalg RSA -keysize 2048 -validity 10000 -storepass "$MDP" -keypass "$MDP" -dname "CN=Cle jetable" > /dev/null 2>&1
+          {
+            echo "SIGNING_KEYSTORE=$RUNNER_TEMP/release.jks"
+            echo "SIGNING_PASSWORD=$MDP"
+            echo "GODOT_ANDROID_KEYSTORE_RELEASE_PATH=$RUNNER_TEMP/release.jks"
+            echo "GODOT_ANDROID_KEYSTORE_RELEASE_USER=cle"
+            echo "GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD=$MDP"
+            echo "GODOT_ANDROID_KEYSTORE_DEBUG_PATH=$RUNNER_TEMP/release.jks"
+            echo "GODOT_ANDROID_KEYSTORE_DEBUG_USER=cle"
+            echo "GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=$MDP"
+          } >> "$GITHUB_ENV"
+
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
